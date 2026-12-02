@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ recette.titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ recette.titre }}</h1>
+    <ul>
+        <li>Durée : {{ recette.duree }} minutes</li>
+        <li>Catégorie : {{ recette.categorie|capitalize }}</li>
+        <li>Pour {{ recette.personnes }} personnes</li>
+    </ul>
+    <a href="{{ path('recette_index') }}">← Toutes les recettes</a>
+{% endblock %}
