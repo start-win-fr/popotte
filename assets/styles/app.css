@@ -33,3 +33,16 @@ footer {
     color: #78716c;
     padding: 2rem;
 }
+
+form {
+    &>div {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+
+        div {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+}

@@ -4,8 +4,12 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\RecetteRepository;
+use App\Entity\Recette;
+use App\Form\RecetteType;
+use Doctrine\ORM\EntityManagerInterface;
 
 final class RecetteController extends AbstractController
 {
@@ -15,6 +19,25 @@ final class RecetteController extends AbstractController
         return $this->render('recette/index.html.twig', [
             'titre' => "Toutes les recettes",
             'recettes' => $repository->findAll()
+        ]);
+    }
+
+    #[Route('/recettes/nouvelle', name: 'recette_new')]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $recette = new Recette;
+        $form = $this->createForm(RecetteType::class, $recette);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted()) {
+            $em->persist($recette);
+            $em->flush();
+
+            return $this->redirectToRoute('recette_index');
+        }
+
+        return $this->render('recette/new.html.twig', [
+            'form' => $form
         ]);
     }
 
@@ -31,4 +54,6 @@ final class RecetteController extends AbstractController
             'recette' => $recette
         ]);
     }
+
+    
 }
