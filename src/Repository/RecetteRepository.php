@@ -7,6 +7,15 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * Le REPOSITORY sert à LIRE les recettes dans la base.
+ *
+ * Méthodes disponibles sans rien écrire :
+ *   find(3)                                  → la recette n°3 (ou null)
+ *   findAll()                                → toutes les recettes
+ *   findBy(['categorie' => 'plat'])          → toutes les recettes d'une catégorie
+ *   findOneBy(['titre' => 'Ratatouille'])    → une seule recette (ou null)
+ *   count([])                                → le nombre de recettes
+ *
  * @extends ServiceEntityRepository<Recette>
  */
 class RecetteRepository extends ServiceEntityRepository
@@ -16,6 +25,8 @@ class RecetteRepository extends ServiceEntityRepository
         parent::__construct($registry, Recette::class);
     }
 
+// Exemples générés par Symfony (en commentaire) :
+// on écrira ici nos propres requêtes plus tard (avec le QueryBuilder).
 //    /**
 //     * @return Recette[] Returns an array of Recette objects
 //     */

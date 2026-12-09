@@ -1,9 +1,11 @@
+/* Styles de toute l'application. Ce fichier est chargé par le bloc importmap de base.html.twig */
 body {
     font-family: system-ui, sans-serif;
     margin: 0;
     color: #2d2a26;
 }
 
+/* Le menu du haut : les liens côte à côte (flex) */
 .menu {
     display: flex;
     gap: 1.5rem;
@@ -16,12 +18,14 @@ body {
     text-decoration: none;
 }
 
+/* Le lien de la page en cours (classe « actif ») */
 .menu a.actif {
     color: #fff;
     font-weight: bold;
     border-bottom: 2px solid #fdba74;
 }
 
+/* Le contenu de la page : centré, 760px de large au maximum */
 main {
     max-width: 760px;
     margin: 2rem auto;
@@ -34,6 +38,8 @@ footer {
     padding: 2rem;
 }
 
+/* Le formulaire : les champs sur 2 colonnes. */
+/* Syntaxe « imbriquée » (CSS nesting) : &>div = les <div> directement dans le <form>. */
 form {
     &>div {
         display: grid;

@@ -1,8 +1,10 @@
+{# Page d'accueil. Elle hérite du layout base.html.twig : on remplit seulement les blocs. #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ site_name }}{% endblock %}
 
 {% block body %}
+    {# {{ }} affiche une variable envoyée par le contrôleur (voir HomeController) #}
     <h1>{{ site_name }}</h1>
     <p>{{ slogan }}</p>
 {% endblock %}

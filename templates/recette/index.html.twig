@@ -1,14 +1,19 @@
+{# Liste de toutes les recettes (méthode index() du RecetteController) #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ titre }}{% endblock %}
 
 {% block body %}
     <h1>{{ titre }}</h1>
+    {# |length est un filtre : il compte les éléments du tableau #}
     <p>{{ recettes|length }} recettes</p>
 
     <ul>
+        {# {% %} exécute une instruction. Ici une boucle : on répète le <li> pour chaque recette du tableau. #}
         {% for recette in recettes %}
             <li>
+                {# path() avec le nom de la route + l'id de la recette → /recettes/3 #}
+                {# recette.titre appelle getTitre() sur l'objet Recette #}
                 <a href="{{ path('recette_show', {id: recette.id}) }}">{{ recette.titre }}</a>
                 - {{ recette.duree }} minutes - {{ recette.categorie|capitalize }}
             </li>

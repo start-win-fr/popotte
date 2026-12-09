@@ -6,10 +6,17 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use App\Entity\Recette;
 
+/**
+ * FIXTURES : des données de test pour remplir la base.
+ *
+ * Commande : php bin/console doctrine:fixtures:load
+ * → vide la base, puis exécute la méthode load() ci-dessous.
+ */
 class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
+        // Les 'id' de ce tableau ne sont pas utilisés : c'est la base qui attribue les id.
         $recettes = [
             ['id' => 1, 'titre' => 'Ratatouille', 'duree' => 90,
             'categorie' => 'plat', 'personnes' => 6],
@@ -26,16 +33,19 @@ class AppFixtures extends Fixture
             ['id' => 7, 'titre' => 'Lasagnes', 'duree' => 90, 'categorie' => 'plat', 'personnes' => 4]
         ];
 
+        // Pour chaque ligne du tableau : on crée un objet Recette et on le remplit avec les setters
         foreach($recettes as $recette) {
             $newRecette = new Recette();
             $newRecette->setTitre($recette['titre']);
             $newRecette->setDuree($recette['duree']);
             $newRecette->setCategorie($recette['categorie']);
             $newRecette->setPersonnes($recette['personnes']);
+            // persist() : prépare l'enregistrement (rien n'est encore écrit en base)
             $manager->persist($newRecette);
         }
 
 
+        // flush() : écrit tout en base en une seule fois, après la boucle
         $manager->flush();
     }
 }

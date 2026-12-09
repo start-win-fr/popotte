@@ -1,0 +1,15 @@
+{# Page de modification (méthode edit() du RecetteController). #}
+{# Même formulaire que new.html.twig, mais pré-rempli avec les valeurs de la recette. #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ recette.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier {{ recette.titre }}</h1>
+    {# form_start : ouvre la balise <form method="post"> #}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button>Enregistrer les modifications</button>
+    {# form_end : ferme le formulaire et ajoute le jeton de sécurité caché (CSRF) #}
+    {{ form_end(form) }}
+{% endblock %}

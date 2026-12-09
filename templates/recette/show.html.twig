@@ -1,3 +1,4 @@
+{# Fiche d'une recette (méthode show() du RecetteController) #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ recette.titre }}{% endblock %}
@@ -6,8 +7,14 @@
     <h1>{{ recette.titre }}</h1>
     <ul>
         <li>Durée : {{ recette.duree }} minutes</li>
+        {# |capitalize met une majuscule à la première lettre : plat → Plat #}
         <li>Catégorie : {{ recette.categorie|capitalize }}</li>
         <li>Pour {{ recette.personnes }} personnes</li>
     </ul>
+    {# Lien vers la page de modification de CETTE recette #}
+    <a href="{{ path("recette_edit", {"id": recette.id}) }}">Modifier cette recette</a>
+    {# ⚠️ Lien provisoire : supprimer avec un simple lien (GET) est dangereux. #}
+    {# On le remplacera par un formulaire POST avec un jeton CSRF. #}
+    <a href="{{ path('recette_delete', {"id": recette.id}) }}">Supprimer la recette</a>
     <a href="{{ path('recette_index') }}">← Toutes les recettes</a>
 {% endblock %}

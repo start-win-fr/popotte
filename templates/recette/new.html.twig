@@ -1,11 +1,15 @@
+{# Page de création d'une recette (méthode new() du RecetteController) #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Nouvelle recette{% endblock %}
 
 {% block body %}
     <h1>Nouvelle recette</h1>
+    {# form_start : ouvre la balise <form method="post"> #}
     {{ form_start(form) }}
+        {# form_widget : affiche tous les champs (label + champ + erreurs) #}
         {{ form_widget(form) }}
         <button>Sauvegarder</button>
+    {# form_end : ferme le formulaire et ajoute un jeton de sécurité caché (CSRF). Ne jamais l'oublier. #}
     {{ form_end(form) }}
 {% endblock %}
