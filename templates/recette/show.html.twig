@@ -17,4 +17,9 @@
     {# On le remplacera par un formulaire POST avec un jeton CSRF. #}
     <a href="{{ path('recette_delete', {"id": recette.id}) }}">Supprimer la recette</a>
     <a href="{{ path('recette_index') }}">← Toutes les recettes</a>
+
+    <h2>Commentaires :</h2>
+    {% for commentaire in recette.commentaires %}
+        <p><strong>{{ commentaire.auteur }}</strong> : {{ commentaire.texte }}</p>
+    {% endfor %}
 {% endblock %}
