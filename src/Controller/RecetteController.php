@@ -11,6 +11,7 @@ use App\Repository\RecetteRepository;
 use App\Entity\Recette;
 use App\Form\RecetteType;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
  * Tout ce qui concerne les recettes, c'est-à-dire le CRUD :
@@ -50,6 +51,7 @@ final class RecetteController extends AbstractController
     // Request $request        : la requête HTTP, avec les données envoyées par le formulaire
     // EntityManagerInterface : l'outil qui ÉCRIT dans la base (le repository, lui, lit)
     #[Route('/recettes/nouvelle', name: 'recette_new')]
+    #[IsGranted('ROLE_USER')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         // 1. Une recette vide, que le formulaire va remplir
